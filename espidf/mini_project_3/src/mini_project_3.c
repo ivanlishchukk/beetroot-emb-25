@@ -28,11 +28,30 @@ void app_main(void)
         DT_latest = gpio_get_level(GPIO_NUM_6);
         SW_latest = gpio_get_level(GPIO_NUM_7);
 
+        int turn_state_printed[3] = {CLK_printed, DT_printed, SW_printed};
+        int turn_state_table[3] = {CLK_latest, DT_latest, SW_latest};
+
         if (CLK_latest != CLK_printed || DT_latest != DT_printed ||
             SW_latest != SW_printed)
         {
             printf("CLK, DT, SW \n");
             printf("%d, %d, %d \n", CLK_latest, DT_latest, SW_latest);
+
+            if (turn_state_table[0] == 1 && turn_state_table[1] == 0)
+            {
+                if (turn_state_printed[0] == 1 && turn_state_printed[1] == 1)
+                {
+                    printf("Left\n");
+                }
+            }
+
+            if (turn_state_table[0] == 0 && turn_state_table[1] == 1)
+            {
+                if (turn_state_printed[0] == 1 && turn_state_printed[1] == 1)
+                {
+                    printf("Right\n");
+                }
+            }
         }
 
         CLK_printed = CLK_latest;
